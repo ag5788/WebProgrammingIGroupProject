@@ -13,3 +13,7 @@
     opacity: 40%;
     background: rgba(0, 100, 0, 0.2)
 }
+
+#clear-search.invisible {
+    opacity: 0;
+}

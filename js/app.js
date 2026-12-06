@@ -21,9 +21,19 @@ let tasks = [];
 let filter = "";
 
 /**
+ * @type {"due" | "priority"}
+ */
+let sort = "due";
+
+const clearSearchButton = document.getElementById("clear-search");
+
+/**
  * Renders the tasks to the UI
  */
 function renderTasks() {
+    if(sort === "due") tasks.sort((a, b) => (b.due?.getTime() ?? 0) - (a.due?.getTime() ?? 0));
+    if(sort === "priority") tasks.sort((a, b) => b.priority - a.priority);
+    clearSearchButton.classList = filter ? "" : "invisible";
     let html = "";
     for (let task of tasks) {
         if(
@@ -105,13 +115,28 @@ document.getElementById("create-task").onsubmit = (e) => {
 }
 
 let filterDebounce;
-document.getElementById("search").oninput = (e) => {
+document.getElementById("search").oninput = e => {
     if(filterDebounce) clearTimeout(filterDebounce);
     filterDebounce = setTimeout(() => {
         filter = e.target.value?.toLowerCase() || "";
         renderTasks();
     }, 150);
 }
+
+document.getElementById("sort").onchange = e => {
+    sort = e.target.value;
+    renderTasks();
+}
+
+clearSearchButton.onclick = e => {
+    document.getElementById("search").value = "";
+    filter = "";
+    renderTasks();
+}
+
+// firefox likes to restore the value, so read it when we start
+sort = document.getElementById("sort").value;
+filter = document.getElementById("search").value?.toLowerCase() || "";
 
 
 tasks = loadTasks();
