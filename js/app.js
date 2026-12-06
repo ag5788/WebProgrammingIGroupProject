@@ -18,6 +18,7 @@ import {loadTasks, saveTasks} from "./storage.js";
  * @type {Task[]}
  */
 let tasks = [];
+let filter = "";
 
 /**
  * Renders the tasks to the UI
@@ -25,6 +26,10 @@ let tasks = [];
 function renderTasks() {
     let html = "";
     for (let task of tasks) {
+        if(
+            filter &&
+            !(task.title.toLowerCase().includes(filter) || task.description?.toLowerCase().includes(filter))
+        ) continue;
         html += `
         <div class="task ${task.completed ? 'completed' : ''}">
             <div class="title">${escapeHtml(task.title)}</div>
@@ -97,6 +102,15 @@ document.getElementById("create-task").onsubmit = (e) => {
     description.value = "";
     due.value = "";
     priority.value = "1";
+}
+
+let filterDebounce;
+document.getElementById("search").oninput = (e) => {
+    if(filterDebounce) clearTimeout(filterDebounce);
+    filterDebounce = setTimeout(() => {
+        filter = e.target.value?.toLowerCase() || "";
+        renderTasks();
+    }, 150);
 }
 
 
