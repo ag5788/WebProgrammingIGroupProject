@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard-basic.css">
+</head>
+<body>
+
+    <nav id="nav">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="tasks">Tasks</button>
+        <a class="nav-btn" href="index.html">Add task</a>
+    </nav>
+
+    <section id="view-dashboard">
+        <h1>Dashboard</h1>
+
+        <h2>Project Summary</h2>
+
+        <div class="stats">
+            <div class="task">
+                <div class="title" id="stat-total">0</div>
+                Total tasks
+            </div>
+
+            <div class="task">
+                <div class="title" id="stat-todo">0</div>
+                Pending
+            </div>
+
+            <div class="task done-box">
+                <div class="title" id="stat-done">0</div>
+                Completed
+            </div>
+        </div>
+
+        <h2>Project Statistics</h2>
+
+        <div class="chart">
+            <div class="chart-item">
+                <div id="pending-bar" class="bar todo"></div>
+                <p>Pending</p>
+            </div>
+
+            <div class="chart-item">
+                <div id="completed-bar" class="bar done"></div>
+                <p>Completed</p>
+            </div>
+        </div>
+
+        <h2>Task Activity</h2>
+
+        <div class="stats">
+            <div class="task">
+                <div class="title" id="activity-total">0</div>
+                Total task activity
+            </div>
+
+            <div class="task">
+                <div class="title" id="activity-rate">0%</div>
+                Completion rate
+            </div>
+        </div>
+    </section>
+
+    <section id="view-tasks" hidden>
+        <h1>Task List</h1>
+
+        <div class="filters">
+            <button data-filter="all">
+                All (<span id="count-all">0</span>)
+            </button>
+
+            <button data-filter="todo">
+                Pending (<span id="count-todo">0</span>)
+            </button>
+
+            <button data-filter="done">
+                Completed (<span id="count-done">0</span>)
+            </button>
+
+            <button id="clear-search" class="invisible">
+                Clear filter
+            </button>
+        </div>
+
+        <div id="task-list"></div>
+    </section>
+
+    <script type="module" src="js/dashboard-basic.js"></script>
+
+</body>
+</html>
