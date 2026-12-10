@@ -1,4 +1,4 @@
-import {loadTasks, saveTasks} from "../../js/storage.js";
+import {loadTasks, saveTasks} from "./js/storage.js";
 
 let tasks = [];
 let taskFilter = "all";
