@@ -1,0 +1,60 @@
+.task {
+    display: inline-block;
+    background: rgba(100, 100, 100, 0.2);
+    padding: 0.15em 0.25em 0.15em 0.25em;
+    border-radius: 5px;
+}
+
+.task .title {
+    font-size: 26px;
+}
+
+.task.completed {
+    opacity: 40%;
+    background: rgba(0, 100, 0, 0.2);
+}
+
+#clear-search.invisible {
+    visibility: hidden;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 12px;
+}
+
+h2 { font-size: 18px; margin: 24px 0 8px; }
+.note { margin: 0 0 8px; color: #555; font-size: 14px; }
+
+#nav { display: flex; gap: 8px; margin-bottom: 12px; }
+.nav-btn {
+    padding: 6px 12px; border: 1px solid #888; border-radius: 5px;
+    background: #fff; color: inherit; font-size: 14px; text-decoration: none; cursor: pointer;
+}
+.nav-btn.active { background: #222; color: #fff; }
+
+.stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.stats .task { min-width: 140px; padding: 0.4em 0.6em; }
+.stats .task.done-box { background: rgba(0, 100, 0, 0.2); }
+
+.chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.day { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; }
+.bar { width: 14px; border-radius: 3px 3px 0 0; }
+.bar.done { background: rgb(60, 160, 60); }
+.bar.todo { background: rgb(120, 120, 220); }
+.day-name { font-size: 13px; }
+.day.today .day-name { font-weight: bold; text-decoration: underline; }
+.legend { display: flex; gap: 16px; justify-content: center; font-size: 13px; margin-top: 8px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.swatch.done { background: rgb(60, 160, 60); }
+.swatch.todo { background: rgb(120, 120, 220); }
+
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters button.active { background: #222; color: #fff; }
+#task-list .task { display: block; margin-bottom: 10px; padding: 0.4em 0.6em; }
+.task .description { font-size: 14px; }
+.task button { margin: 6px 6px 0 0; }
+.empty { color: #555; }
