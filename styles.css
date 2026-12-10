@@ -1,7 +1,15 @@
+/* Matches the look and feel of dashboard-basic.css */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 .task {
     display: inline-block;
     background: rgba(100, 100, 100, 0.2);
-    padding: 0.15em 0.25em 0.15em 0.25em;
+    padding: 0.15em 0.25em;
     border-radius: 5px;
 }
 
@@ -11,9 +19,144 @@
 
 .task.completed {
     opacity: 40%;
-    background: rgba(0, 100, 0, 0.2)
+    background: rgba(0, 100, 0, 0.2);
 }
 
 #clear-search.invisible {
-    opacity: 0;
+    visibility: hidden;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 12px;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 24px 0 8px;
+}
+
+/* Navigation */
+
+#nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.nav-btn {
+    padding: 6px 12px;
+    border: 1px solid #888;
+    border-radius: 5px;
+    background: #fff;
+    color: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-btn.active {
+    background: #222;
+    color: #fff;
+}
+
+/* Create task form */
+
+#create-task {
+    display: grid;
+    gap: 8px;
+}
+
+#create-task input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #888;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 14px;
+}
+
+#create-task button {
+    justify-self: start;
+    padding: 6px 12px;
+    border: 1px solid #222;
+    border-radius: 5px;
+    background: #222;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Search, clear and sort controls */
+
+.filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.filters input[type="text"] {
+    flex: 1 1 160px;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid #888;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.filters button,
+.filters select {
+    padding: 6px 12px;
+    border: 1px solid #888;
+    border-radius: 5px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Task list */
+
+#tasks .task {
+    display: block;
+    margin-bottom: 10px;
+    padding: 0.4em 0.6em;
+}
+
+.task .description {
+    font-size: 14px;
+}
+
+.task .priority,
+.task .due {
+    font-size: 14px;
+}
+
+.task button {
+    margin: 6px 6px 0 0;
+    padding: 6px 12px;
+    border: 1px solid #888;
+    border-radius: 5px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.task.editing input {
+    display: block;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    border: 1px solid #888;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 14px;
 }

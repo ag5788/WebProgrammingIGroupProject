@@ -8,6 +8,13 @@
     </head>
     <body>
 
+    <nav id="nav">
+        <a class="nav-btn active" href=".">Tasks</a>
+        <a class="nav-btn" href="dashboard-basic.html">Dashboard</a>
+    </nav>
+
+    <h1>Add Task</h1>
+
     <form id="create-task">
         <input type="text" name="title" placeholder="Task title" required>
         <input type="text" name="description" placeholder="Task description">
@@ -16,12 +23,16 @@
         <button type="submit">Create</button>
     </form>
 
-    <input type="text" name="search" id="search" placeholder="Search tasks">
-    <button id="clear-search">x</button>
-    <select id="sort">
-        <option value="due">Due date</option>
-        <option value="priority">Priority</option>
-    </select>
+    <h2>Tasks</h2>
+
+    <div class="filters">
+        <input type="text" name="search" id="search" placeholder="Search tasks">
+        <button id="clear-search" class="invisible">Clear</button>
+        <select id="sort">
+            <option value="due">Due date</option>
+            <option value="priority">Priority</option>
+        </select>
+    </div>
 
     <div id="tasks"></div>
 

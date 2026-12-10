@@ -39,7 +39,7 @@ const clearSearchButton = document.getElementById("clear-search");
 function renderTasks() {
     if(sort === "due") tasks.sort((a, b) => (b.due?.getTime() ?? 0) - (a.due?.getTime() ?? 0));
     if(sort === "priority") tasks.sort((a, b) => b.priority - a.priority);
-    clearSearchButton.classList = filter ? "" : "invisible";
+    clearSearchButton.className = filter ? "" : "invisible";
     let html = "";
     for (let task of tasks) {
         if(
