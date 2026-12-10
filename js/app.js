@@ -18,6 +18,12 @@ import {loadTasks, saveTasks} from "./storage.js";
  * @type {Task[]}
  */
 let tasks = [];
+
+/**
+ * The ID of the task currently being edited, if any
+ * @type {string | null}
+ */
+let editing = null;
 let filter = "";
 
 /**
@@ -40,6 +46,19 @@ function renderTasks() {
             filter &&
             !(task.title.toLowerCase().includes(filter) || task.description?.toLowerCase().includes(filter))
         ) continue;
+        if(task.id === editing) {
+            html += `
+            <div class="task editing">
+                <input type="text" name="edit-title" placeholder="Task title" value="${escapeAttribute(task.title)}" required>
+                <input type="text" name="edit-description" placeholder="Task description" value="${escapeAttribute(task.description || "")}">
+                <input type="datetime-local" name="edit-due" value="${task.due ? toDateTimeLocal(task.due) : ""}">
+                <input type="number" name="edit-priority" min="1" max="5" value="${task.priority}">
+                <button class="save" onclick='saveEdit()'>Save</button>
+                <button class="cancel" onclick='cancelEdit()'>Cancel</button>
+            </div>
+            `;
+            continue;
+        }
         html += `
         <div class="task ${task.completed ? 'completed' : ''}">
             <div class="title">${escapeHtml(task.title)}</div>
@@ -47,6 +66,7 @@ function renderTasks() {
             <div class="priority">Priority: ${escapeHtml(task.priority+"")}</div>
             ${task.due ? `<div class="due">Due: ${escapeHtml(task.due.toLocaleString())}</div>` : ''}
             <button class="delete" onclick='deleteTask(${JSON.stringify(task.id)})'>X</button>
+            <button class="edit" onclick='editTask(${JSON.stringify(task.id)})'>Edit</button>
             <button class="delete" onclick='completed(${JSON.stringify(task.id)}, ${!task.completed})'>
                 ${task.completed ? "Un-Complete" : "Complete"}
             </button>
@@ -60,7 +80,45 @@ function renderTasks() {
  * @param {string} id
  */
 window.deleteTask = (id) => {
+    if(editing === id) editing = null;
     tasks = tasks.filter(task => task.id !== id);
+    saveTasks(tasks);
+    renderTasks();
+}
+
+/**
+ * @param {string} id
+ */
+window.editTask = (id) => {
+    editing = id;
+    renderTasks();
+}
+
+window.cancelEdit = () => {
+    editing = null;
+    renderTasks();
+}
+
+window.saveEdit = () => {
+    const index = tasks.findIndex(task => task.id === editing);
+    if(index === -1) return;
+
+    const title = document.getElementsByName("edit-title")[0];
+    const description = document.getElementsByName("edit-description")[0];
+    const due = document.getElementsByName("edit-due")[0];
+    const priority = document.getElementsByName("edit-priority")[0];
+
+    if(!title.value) return;
+
+    tasks[index] = {
+        ...tasks[index],
+        title: title.value,
+        description: description.value || undefined,
+        due: (due.value && new Date(due.value)) || undefined,
+        priority: Number(priority.value),
+    }
+
+    editing = null;
     saveTasks(tasks);
     renderTasks();
 }
@@ -81,6 +139,23 @@ function escapeHtml(dirty) {
     const span = document.createElement("span");
     span.innerText = dirty;
     return span.innerHTML;
+}
+
+/**
+ * @param {string} dirty
+ * @return {string} clean
+ */
+function escapeAttribute(dirty) {
+    return escapeHtml(dirty).replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+/**
+ * @param {Date} date
+ * @return {string} the date formatted for a datetime-local input
+ */
+function toDateTimeLocal(date) {
+    const pad = n => n.toString().padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
 document.getElementById("create-task").onsubmit = (e) => {
