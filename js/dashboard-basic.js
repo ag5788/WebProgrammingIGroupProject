@@ -8,15 +8,18 @@ function getStats() {
     let done = 0;
     let rate = 0;
 
-    for (let task of tasks) {
-        if (task.completed) {
+    for (let task of tasks) 
+    {
+        if (task.completed) 
+        {
             done++;
         }
     }
 
     let todo = total - done;
 
-    if (total > 0) {
+    if (total > 0) 
+    {
         rate = Math.round((done / total) * 100);
     }
 
@@ -44,7 +47,8 @@ function renderChart(s) {
     let pending = 0;
     let completed = 0;
 
-    if (s.total > 0) {
+    if (s.total > 0) 
+    {
         pending = (s.todo / s.total) * 120;
         completed = (s.done / s.total) * 120;
     }
@@ -69,49 +73,67 @@ function renderTaskList(s) {
     const buttons = document.querySelectorAll(".filters [data-filter]");
     //the loop checks which button matches the current fulter and 
     // and adds the CSS class active     
-    for (let button of buttons) {
-        if (button.dataset.filter === taskFilter) {
+    for (let button of buttons) 
+    {
+        if (button.dataset.filter === taskFilter) 
+        {
             button.classList.add("active");
-        } else {
+        } 
+        else 
+        {
             button.classList.remove("active");
         }
     }
 
     const clearButton = document.getElementById("clear-search");
 
-    if (taskFilter === "all") {
+    if (taskFilter === "all") 
+    {
         clearButton.classList.add("invisible");
-    } else {
+    } 
+    else 
+    {
         clearButton.classList.remove("invisible");
     }
 
     //filter the tasks
     let html = "";
 
-    for (let task of tasks) {
-        if (taskFilter === "todo" && task.completed) {
-            continue;
+    for (let task of tasks) 
+    {
+        let showTask = false;
+        if (taskFilter === "all") 
+        {
+            showTask = true;
         }
-
-        if (taskFilter === "done" && !task.completed) {
-            continue;
+        else if(taskFilter === "todo" && !task.completed) 
+        {
+            showTask = true;
         }
+        else if(taskFilter === "done" && task.cpleted)
+        {
+            showTask = true;
+        }
+        if(showTask)
+        {
 
-        html += `
-            <div class="task ${task.completed ? "completed" : ""}">
-                <div class="title">${escapeHtml(task.title)}</div>
-                <div class="description">${escapeHtml(task.description || "")}</div>
-                <div class="priority">Priority: ${escapeHtml(String(task.priority))}</div>
-                ${task.due ? `<div class="due">Due: ${escapeHtml(task.due.toLocaleString())}</div>` : ""}
-                <button onclick='deleteTask(${JSON.stringify(task.id)})'>X</button>
-                <button onclick='toggleTask(${JSON.stringify(task.id)})'>
-                    ${task.completed ? "Un-Complete" : "Complete"}
-                </button>
-            </div>
-        `;
+            html += `
+                <div class="task ${task.completed ? "completed" : ""}">
+                    <div class="title">${escapeHtml(task.title)}</div>
+                    <div class="description">${escapeHtml(task.description || "")}</div>
+                    <div class="priority">Priority: ${escapeHtml(String(task.priority))}</div>
+                    ${task.due ? `<div class="due">Due: ${escapeHtml(task.due.toLocaleString())}</div>` : ""}
+                    <button onclick='deleteTask(${JSON.stringify(task.id)})'>X</button>
+                    <button onclick='toggleTask(${JSON.stringify(task.id)})'>
+                        ${task.completed ? "Un-Complete" : "Complete"}
+                    </button>
+                </div>
+            `;
+        }
     }
 
-    if (html === "") {
+    if (html === "") 
+    {
         html = '<p class="empty">No tasks available.</p>';
     }
 
@@ -119,8 +141,10 @@ function renderTaskList(s) {
 }
 
 window.toggleTask = (id) => {
-    for (let task of tasks) {
-        if (task.id === id) {
+    for (let task of tasks) 
+    {
+        if (task.id === id) 
+        {
             task.completed = !task.completed;
             break;
         }
@@ -154,16 +178,20 @@ const navButtons = document.querySelectorAll("button.nav-btn");
 
 for (let button of navButtons) {
     button.onclick = () => {
-        for (let b of navButtons) {
+        for (let b of navButtons) 
+        {
             b.classList.remove("active");
         }
 
         button.classList.add("active");
 
-        if (button.dataset.view === "dashboard") {
+        if (button.dataset.view === "dashboard") 
+        {
             document.getElementById("view-dashboard").hidden = false;
             document.getElementById("view-tasks").hidden = true;
-        } else {
+        } 
+        else 
+        {
             document.getElementById("view-dashboard").hidden = true;
             document.getElementById("view-tasks").hidden = false;
         }
